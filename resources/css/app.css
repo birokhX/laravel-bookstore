@@ -1,0 +1,55 @@
+@import "tailwindcss";
+@import "tailwind-extras";
+
+@source "../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php";
+@source "../../storage/framework/views/*.php";
+@source "../**/*.blade.php";
+@source "../**/*.js";
+
+@variant dark (&:where(.dark, .dark *));
+
+@theme {
+    --font-vazir: "Vazir", sans-serif;
+}
+
+@custom-variant child (& > *);
+@custom-variant child-all (& *);
+@custom-variant child-hover (& > *:hover);
+
+@layer base {
+    @font-face {
+        font-family: 'Vazir';
+        src: url('/assets/fonts/vazir/Vazir-Light.woff2') format('woff2');
+        font-weight: 300;
+        font-style: normal;
+        font-display: swap;
+    }
+
+    @font-face {
+        font-family: 'Vazir';
+        src: url('/assets/fonts/vazir/Vazir.woff2') format('woff2');
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+    }
+
+    @font-face {
+        font-family: 'Vazir';
+        src: url('/assets/fonts/vazir/Vazir-Medium.woff2') format('woff2');
+        font-weight: 500;
+        font-style: normal;
+        font-display: swap;
+    }
+
+    @font-face {
+        font-family: 'Vazir';
+        src: url('/assets/fonts/vazir/Vazir-Bold.woff2') format('woff2');
+        font-weight: 700;
+        font-style: normal;
+        font-display: swap;
+    }
+}
+
+body {
+    font-family: 'Vazir', sans-serif;
+}

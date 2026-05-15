@@ -1,0 +1,42 @@
+# Environments
+.env
+.env.*
+!.env.example
+!.env.testing
+
+# Dependencies
+/node_modules
+/vendor
+
+# IDE and Editors (جمع‌بندی شده)
+/.idea
+/.vscode
+/.fleet
+/.nova
+/.zed
+
+# Laravel specific
+/storage
+/storage/*.key
+/storage/pail
+/public/storage
+/public/build
+/bootstrap/cache/
+*.cache
+.phpunit.result.cache
+.phpactor.json
+.phpunit.cache/
+
+# Logs & temp files
+*.log
+*.log.*
+.DS_Store
+Thumbs.db
+Homestead.json
+Homestead.yaml
+auth.json
+
+# Security & Config
+/.env.backup
+/.env.production
+/.env.staging
