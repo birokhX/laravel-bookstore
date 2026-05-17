@@ -9,7 +9,19 @@
 @variant dark (&:where(.dark, .dark *));
 
 @theme {
-    --font-vazir: "Vazir", sans-serif;
+    /* Font Family */
+    --font-vazir: "Vazirmatn", sans-serif;
+
+    /* Font Weight */
+    --font-weight-thin: 100;
+    --font-weight-extralight: 200;
+    --font-weight-light: 300;
+    --font-weight-normal: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+    --font-weight-extrabold: 800;
+
 }
 
 @custom-variant child (& > *);
@@ -17,39 +29,122 @@
 @custom-variant child-hover (& > *:hover);
 
 @layer base {
+    html {
+        font-family: var(--font-vazir);
+    }
+
+    /* Thin */
     @font-face {
-        font-family: 'Vazir';
-        src: url('/assets/fonts/vazir/Vazir-Light.woff2') format('woff2');
+        font-family: 'Vazirmatn';
+        src: url('/resources/fonts/vazir/Vazirmatn-Thin.woff2') format('woff2');
+        font-weight: 100;
+        font-style: normal;
+        font-display: swap;
+    }
+
+    /* Extra Light */
+    @font-face {
+        font-family: 'Vazirmatn';
+        src: url('/resources/fonts/vazir/Vazirmatn-ExtraLight.woff2') format('woff2');
+        font-weight: 200;
+        font-style: normal;
+        font-display: swap;
+    }
+
+    /* Light */
+    @font-face {
+        font-family: 'Vazirmatn';
+        src: url('/resources/fonts/vazir/Vazirmatn-Light.woff2') format('woff2');
         font-weight: 300;
         font-style: normal;
         font-display: swap;
     }
 
+    /* Regular */
     @font-face {
-        font-family: 'Vazir';
-        src: url('/assets/fonts/vazir/Vazir.woff2') format('woff2');
+        font-family: 'Vazirmatn';
+        src: url('/resources/fonts/vazir/Vazirmatn-Regular.woff2') format('woff2');
         font-weight: 400;
         font-style: normal;
         font-display: swap;
+
     }
 
+    /* Medium */
     @font-face {
-        font-family: 'Vazir';
-        src: url('/assets/fonts/vazir/Vazir-Medium.woff2') format('woff2');
+        font-family: 'Vazirmatn';
+        src: url('/resources/fonts/vazir/Vazirmatn-Medium.woff2') format('woff2');
         font-weight: 500;
+        font-style: normal;
+        font-display: swap;
+
+    }
+
+    /* Semibold */
+    @font-face {
+        font-family: 'Vazirmatn';
+        src: url('/resources/fonts/vazir/Vazirmatn-SemiBold.woff2') format('woff2');
+        font-weight: 600;
         font-style: normal;
         font-display: swap;
     }
 
+    /* Bold */
     @font-face {
-        font-family: 'Vazir';
-        src: url('/assets/fonts/vazir/Vazir-Bold.woff2') format('woff2');
+        font-family: 'Vazirmatn';
+        src: url('/resources/fonts/vazir/Vazirmatn-Bold.woff2') format('woff2');
         font-weight: 700;
+        font-style: normal;
+        font-display: swap;
+    }
+
+    /* Extra Bold */
+    @font-face {
+        font-family: 'Vazirmatn';
+        src: url('/resources/fonts/vazir/Vazirmatn-ExtraBold.woff2') format('woff2');
+        font-weight: 800;
+        font-style: normal;
+        font-display: swap;
+    }
+
+    /* Black */
+    @font-face {
+        font-family: 'Vazirmatn';
+        src: url('/resources/fonts/vazir/Vazirmatn-Black.woff2') format('woff2');
+        font-weight: 900;
         font-style: normal;
         font-display: swap;
     }
 }
 
-body {
-    font-family: 'Vazir', sans-serif;
+@utility overlay {
+    @apply fixed inset-0 z-10 w-full h-full opacity-0 invisible bg-black/40;
+}
+
+@utility overlay--visible {
+    @apply visible opacity-100;
+}
+
+@utility add-book-card {
+    @apply fixed inset-0 w-full h-full flex items-center justify-center z-20 opacity-0 invisible;
+}
+
+@utility add-book-card--visible {
+    @apply opacity-100 visible;
+}
+
+@utility add-book-card-box--fadeIn {
+    @apply animate-in fade-in slide-in-from-right-50 duration-500;
+}
+
+@utility add-book-card-box--fadeOut {
+    @apply rounded-md animate-out fade-out slide-out-to-left-50 duration-500;
+}
+
+@utility error-box {
+    @apply absolute top-0 right-0 bottom-0 w-full h-full bg-black/40 mx-auto invisible opacity-0;
+}
+
+@utility error-box--visible {
+    @apply visible opacity-100;
 }

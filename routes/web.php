@@ -1,6 +1,7 @@
 <?php
 
-use App\Http\Controllers\BookController;
+use App\Http\Controllers\Admin\AdminController;
+use App\Http\Controllers\Admin\Dashboard\Book\BookController;
 use App\Http\Controllers\User\Auth\LoginController;
 use App\Http\Controllers\User\Auth\RegisterController;
 use App\Http\Controllers\Home\HomeController;
@@ -10,7 +11,11 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get("/icons", [IconController::class, 'index'])->name('icons');
-Route::get('/book', [BookController::class, 'index'])->name('book');
+
+Route::prefix('/admin')->name('admin.')->group(function () {
+    Route::get('/', [AdminController::class, 'index'])->name('dashboard');
+    Route::post('/book/store', [BookController::class, 'store'])->name('book.store');
+});
 // Auth
 Route::middleware('auth')->group(function (): void {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');

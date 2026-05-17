@@ -1,4 +1,7 @@
+
+
 $(document).ready(function () {
+
     // Registeration with AJXA
     $('#registerForm').on("submit", function (e) {
         e.preventDefault();
@@ -60,16 +63,6 @@ $(document).ready(function () {
             $(".action-menu").addClass("hidden");
         }
     });
-
-
-
-
-
-
-
-
-
-
 
     // ----------------------------------------------------
     menuMobile = document.getElementById("menu-mobile");
